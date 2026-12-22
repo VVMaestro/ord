@@ -1,8 +1,8 @@
-[gd_scene load_steps=2 format=3 uid="uid://c4x2804qscjqo"]
+[gd_scene format=3 uid="uid://c4x2804qscjqo"]
 
 [ext_resource type="TileSet" uid="uid://ca6fnhmv8mund" path="res://Environment/Forest/forest.tres" id="TileSet_0"]
 
-[node name="Forest" type="TileMap"]
+[node name="Forest" type="TileMap" unique_id=659191044]
 tile_set = ExtResource("TileSet_0")
 format = 2
 layer_0/name = "terrains"
