@@ -1,34 +1,33 @@
 class_name StateQueue
-extends GDScript
+extends RefCounted
 
-var queue: Array[int] = []
+var queue: Array[StateStep] = []
 
-func _init(initial_states: Array[int]):
-	if initial_states != null:
-		for state in initial_states:
-			queue.push_back(state)
+func _init(initial_steps: Array[StateStep] = []) -> void:
+	push_all(initial_steps)
 
-func pop() -> int:
+func push(step: StateStep) -> void:
+	queue.push_back(step)
+
+func push_all(steps: Array[StateStep]) -> void:
+	for step: StateStep in steps:
+		queue.push_back(step)
+
+func pop() -> StateStep:
+	if queue.is_empty():
+		return null
 	return queue.pop_front()
 
-func push(state: int):
-	queue.push_back(state)
+func first() -> StateStep:
+	if queue.is_empty():
+		return null
+	return queue[0]
 
-func first() -> int:
-	if queue.size() > 0:
-		return queue[0]
-	else:
-		return 0
-
-func clear():
+func clear() -> void:
 	queue.clear()
-
-func replace(state: int) -> State:
-	var old_state = queue.pop_back()
-
-	push(state)
-
-	return old_state
 
 func size() -> int:
 	return queue.size()
+
+func is_empty() -> bool:
+	return queue.is_empty()

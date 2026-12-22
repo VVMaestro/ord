@@ -28,7 +28,3 @@ position_smoothing_enabled = true
 
 [node name="AStarGrid" parent="." unique_id=508253099 node_paths=PackedStringArray("tile_map") instance=ExtResource("3_yqkjs")]
 tile_map = NodePath("../base")
-
-[connection signal="entered_map" from="base" to="Mo" method="_on_mouse_entered_map"]
-[connection signal="entered_tile" from="base" to="Mo" method="_on_mouse_entered_tile"]
-[connection signal="exit_map" from="base" to="Mo" method="_on_mouse_exit_map"]

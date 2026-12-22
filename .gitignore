@@ -4,3 +4,6 @@
 .vscode/
 .idea/
 *.exe
+
+# Local specs & working ADRs
+docs/specs/

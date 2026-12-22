@@ -1,29 +1,18 @@
 class_name StateFactory
-extends Node
+extends RefCounted
 
-
-var states_dict: Dictionary
+var states_dict: Dictionary[StatesConstants.State, Script] = {}
 
 func _init(initial_states: Array[Script]) -> void:
-	for initial_state in initial_states:
-		states_dict[initial_state.get_static_state_name()] = initial_state
+	for initial_state: Script in initial_states:
+		var state_name: StatesConstants.State = initial_state.call("get_static_state_name")
+		states_dict[state_name] = initial_state
 
 func get_state(state_name: StatesConstants.State) -> Script:
 	assert(states_dict.has(state_name), "No state %s in state factory" % state_name)
-
 	return states_dict.get(state_name)
-	
-func get_state_by_tile_type(tile_type: TilemapConstants.TileType) -> State:
-	var new_state: StatesConstants.State = StatesConstants.State.BASE
-	
-	match tile_type:
-		TilemapConstants.TileType.PATH:
-			new_state = StatesConstants.State.MOVE
-		TilemapConstants.TileType.OBST:
-			new_state = StatesConstants.State.IDLE
-		TilemapConstants.TileType.CLIMB:
-			new_state = StatesConstants.State.CLIMB
-			
-	assert(new_state != StatesConstants.State.BASE, "Base state is not allowed")
-			
-	return get_state(new_state).new()
+
+func create_state(step: StateStep, entity: StateCoreEntity) -> State:
+	var state_script: GDScript = get_state(step.state_type) as GDScript
+	assert(state_script != null, "State script for %s is not a GDScript" % step.state_type)
+	return state_script.new(entity, step) as State

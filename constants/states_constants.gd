@@ -5,7 +5,6 @@ enum State {
 	BASE = 0,
 	IDLE,
 	RUN,
-	MOVE,
 	CLIMB,
 }
 
