@@ -1,9 +1,6 @@
 class_name StateCoreEntity
 extends CharacterBody2D
 
-signal chain_started
-signal chain_finished
-
 var animation_player: AnimationPlayer
 var sprite: Sprite2D
 var state_machine: StateMachine
@@ -15,9 +12,6 @@ var a_star_grid: AStar
 @export
 var move_speed: int = 40
 
-@export
-var tile_map: NavTileMap
-
 func _ready() -> void:
 	animation_player = $AnimationPlayer
 	sprite = $Sprite2D
@@ -25,9 +19,6 @@ func _ready() -> void:
 	state_machine = StateMachine.new(self, get_states())
 	state_machine.chain_started.connect(_on_chain_started)
 	state_machine.chain_finished.connect(_on_chain_finished)
-
-	if tile_map != null:
-		tile_map.clicked_tile.connect(_on_tile_clicked)
 
 func get_states() -> Array[Script]:
 	return []
@@ -44,21 +35,31 @@ func turn_right() -> void:
 func get_entity_tile() -> Vector2i:
 	return a_star_grid.transform_global_to_map(position)
 
-func command_move_to(target_tile: Vector2i) -> bool:
+func plan_move_to(target_tile: Vector2i) -> Array[StateStep]:
 	if not is_state(StatesConstants.State.IDLE):
-		return false
+		return []
 
-	var steps: Array[StateStep] = action_planner.plan_move(get_entity_tile(), target_tile)
+	return action_planner.plan_move(get_entity_tile(), target_tile)
+
+func build_preview_points(steps: Array[StateStep]) -> Array[Vector2]:
+	if steps.is_empty():
+		return []
+
+	var points: Array[Vector2] = [a_star_grid.transform_map_to_global(get_entity_tile())]
+	for step: StateStep in steps:
+		points.push_back(a_star_grid.transform_map_to_global(step.target_tile))
+
+	return points
+
+func command_move_to(target_tile: Vector2i) -> bool:
+	var steps: Array[StateStep] = plan_move_to(target_tile)
 	if steps.is_empty():
 		return false
 
 	return state_machine.run_chain(steps)
 
-func _on_tile_clicked(target_tile: Vector2i) -> void:
-	command_move_to(target_tile)
-
 func _on_chain_started() -> void:
-	chain_started.emit()
+	EventBus.emit_actor_chain_started(self)
 
 func _on_chain_finished() -> void:
-	chain_finished.emit()
+	EventBus.emit_actor_chain_finished(self)
