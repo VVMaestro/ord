@@ -6,6 +6,9 @@
 - Prefer the Godot editor for scene/resource/project edits when possible; if editing `.tscn`/`.tres` manually, keep `uid://`, `unique_id`, and `ExtResource` references stable.
 - `.gitattributes` normalizes text files to LF.
 
+## Code Style
+- Keep code self-documenting by extracting logical phases or non-obvious blocks into small, clearly named helper functions instead of writing explanatory comments. Reserve comments strictly for non-obvious invariants or external constraints that cannot be expressed in code.
+
 ## Godot AI MCP
 - `addons/godot_ai/` is the Godot AI editor plugin (MCP server, `godot-ai` tools); it is enabled in `[editor_plugins]` and registers the `_mcp_game_helper` autoload in `project.godot`.
 - With the editor open, prefer the `godot-ai` MCP tools for scene/node/script edits, running the game, and reading editor/game logs; `script_create`/`script_patch` return GDScript diagnostics.

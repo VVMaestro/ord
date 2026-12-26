@@ -1,10 +1,10 @@
 class_name TilemapConstants
 extends Node
 
-const TILE_TYPE_KEY: String = "type"
+const CLIMBABLE_KEY: String = "climbable"
 
-enum TileType {
-	OBST,
+enum NavType {
+	IMPASSABLE = 0,
 	PATH,
-	CLIMB
+	CLIMB,
 }

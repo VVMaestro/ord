@@ -36,11 +36,14 @@ func process_mouse_button_event(input_event: InputEventMouseButton) -> void:
 		EventBus.emit_tile_clicked(get_tile_index())
 
 func is_tile() -> bool:
-	var point_map_position: Vector2i = get_tile_index()
+	return get_navigation_bounds().has_point(get_tile_index())
 
-	var tile_data: TileData = get_cell_tile_data(point_map_position)
+func get_navigation_bounds() -> Rect2i:
+	var used_rect: Rect2i = get_used_rect()
+	if used_rect.size == Vector2i.ZERO:
+		return Rect2i()
 
-	return tile_data is TileData
+	return used_rect.grow(1)
 
 func get_tile_index() -> Vector2i:
 	var point: Vector2 = get_local_mouse_position()
