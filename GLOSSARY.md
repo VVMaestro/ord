@@ -9,8 +9,16 @@ A controllable entity on the map that plans and executes actions in response to 
 _Avoid_: Unit, entity, character
 
 **Tile**:
-A discrete position on the navigation grid with terrain properties that govern how an actor traverses or interacts with it.
+A discrete grid position on the map.
 _Avoid_: Cell, point, tile index
+
+**Terrain**:
+Solid physical map geometry occupying a tile that blocks movement and may carry traversal traits such as climbability.
+_Avoid_: Obstacle tile, wall block, collision tile
+
+**Navigable Tile**:
+An empty tile adjacent to terrain that an actor can occupy and traverse; all other empty tiles are impassable air.
+_Avoid_: Air path, walkable cell, free tile
 
 **Action Chain**:
 A deterministic, ordered sequence of steps planned upfront from a single player command and executed to completion.
